@@ -133,17 +133,19 @@ em { font-style: italic; font-weight: 400; }
 .manifesto li {
   counter-increment: m;
   display: grid; grid-template-columns: minmax(3.5rem, 9vw) 1fr; align-items: baseline; gap: 1rem;
-  padding: 0.8rem 0; border-bottom: 2px solid #2b2a28;
-  font-size: clamp(1.7rem, 1rem + 3.6vw, 5rem); line-height: 1.02; font-weight: 400;
+  padding: 1.1rem 0; border-bottom: 2px solid #2b2a28;
 }
 .manifesto li::before {
   content: counter(m, decimal-leading-zero);
   font-family: var(--stencil); font-weight: 900; color: var(--red);
-  font-size: 0.8em;
+  font-size: clamp(1.4rem, 0.8rem + 2.9vw, 4rem); line-height: 1;
 }
-.manifesto li:nth-child(even) { font-style: italic; padding-left: clamp(0rem, 8vw, 10rem); }
-.manifesto li:nth-child(3) { color: var(--yellow); }
-.manifesto li:last-child { font-family: var(--stencil); font-weight: 900; text-transform: uppercase; font-style: normal; color: var(--paper); }
+.m-head { margin: 0; font-size: clamp(1.7rem, 1rem + 3.6vw, 5rem); line-height: 1.02; font-weight: 400; }
+.m-why { margin: 0.6rem 0 0; max-width: 52ch; color: #bdb4a2; font-size: 1em; line-height: 1.45; }
+.manifesto li:nth-child(even) { padding-left: clamp(0rem, 8vw, 10rem); }
+.manifesto li:nth-child(even) .m-head { font-style: italic; }
+.manifesto li:nth-child(3) .m-head { color: var(--yellow); }
+.manifesto li:last-child .m-head { font-family: var(--stencil); font-weight: 900; font-style: normal; text-transform: uppercase; line-height: 0.95; }
 .manifesto li:last-child::before { color: var(--blue); }
 
 /* ---------- III. works ---------- */
@@ -275,6 +277,7 @@ em { font-style: italic; font-weight: 400; }
   .hero-lede, .works-h, .works-lede { grid-column: 1 / -1; }
   .works-lede { margin-top: 1rem; }
   .hero { padding-bottom: 2.5rem; }
+  .manifesto li:nth-child(even) { padding-left: 0; }
   .stamp { top: 1.5rem; right: 1rem; box-shadow: 6px 6px 0 var(--red); }
   .scatter { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; margin-top: 2rem; }
   .scatter span { position: static; }

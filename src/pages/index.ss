@@ -39,13 +39,20 @@
                        (look ,(list-ref r 5)) (span ,(list-ref r 6)))))
        rows))
 
+;; (headline explanation)
 (define manifesto
-  '("Software should fit in one binary."
-    "The terminal is a room, not a window."
-    "Scheme is not dead. It is waiting."
-    "Local first. Cloud, maybe."
-    "Build the tool. Then build with the tool."
-    "This page ships zero JavaScript."))
+  '(("Solve problems, don't create new ones."
+     "I build purpose-built tools like Major Tom, Deckcraft and OutlineCrafter, not sprawling, generalized platforms.")
+    ("Simplicity through disciplined engineering."
+     "I refine ideas over and over, cut what isn't needed and challenge every architectural decision. I sharpen the pencil until it has a point.")
+    ("User ownership and freedom."
+     "Decentralized email, Nostr, end-to-end encryption, metadata privacy. No unnecessary intermediaries between people and what is theirs.")
+    ("Technology fitness over popularity."
+     "I'd happily write everything in Rust. But when Elixir or OCaml suits the architecture better, my preference loses.")
+    ("Engineering and aesthetics are inseparable."
+     "A design bible, a consistent visual language, thoughtful keyboard shortcuts, state that persists, interfaces designed on purpose.")
+    ("Empowerment over dependency."
+     "Local models, decentralized protocols, interchangeable components and OpenAI-compatible interfaces. Autonomy and interoperability first.")))
 
 `(Base (@ (title "Leslie Russell")
           (description "Leslie Russell builds languages, toolchains and terminal machines: Chez Scheme from the browser to the static site, and Rust tools for the terminal."))
@@ -71,8 +78,8 @@
 
    ;; II. The manifesto
    (section (@ (id "manifesto") (class "manifesto") (aria-labelledby "m-h"))
-     (h2 (@ (id "m-h") (class "label")) "Manifesto, in six lines")
-     (ol ,@(map (lambda (line) `(li ,line)) manifesto)))
+     (h2 (@ (id "m-h") (class "label")) "Manifesto, in six points")
+     (ol ,@(map (lambda (m) `(li (div (p (@ (class "m-head")) ,(car m)) (p (@ (class "m-why")) ,(cadr m))))) manifesto)))
 
    ;; III. The works
    (section (@ (id "works") (class "works") (aria-labelledby "w-h"))
