@@ -1,0 +1,5 @@
+dist/
+.chezstro-cache/
+.env
+.omc/
+.DS_Store

@@ -1,0 +1,47 @@
+# Build the site with chezstro and publish it to GitHub Pages at
+# https://lesliesrussell.github.io/.
+name: Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # apt's Chez is 9.5; chezstro needs 10, which comes from the
+      # runner's preinstalled Homebrew.
+      - name: Install Chez Scheme and just
+        run: |
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew install chezscheme just
+          echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"
+      - name: Get chezstro
+        run: git clone --depth 1 https://github.com/lesliesrussell/chezstro "$RUNNER_TEMP/chezstro"
+      - name: Check and build
+        run: CHEZSTRO="$RUNNER_TEMP/chezstro/bin/chezstro" just check
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
