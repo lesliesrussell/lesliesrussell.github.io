@@ -42,17 +42,32 @@
 ;; (headline explanation)
 (define manifesto
   '(("Solve problems, don't create new ones."
-     "I build purpose-built tools like Major Tom, Deckcraft and OutlineCrafter, not sprawling, generalized platforms.")
+     "Build purpose-built tools, not sprawling,
+      generalized platforms.")
+
     ("Simplicity through disciplined engineering."
-     "I refine ideas over and over, cut what isn't needed and challenge every architectural decision. I sharpen the pencil until it has a point.")
+     "Refine relentlessly. Cut what isn't needed.
+      Challenge every architectural decision.
+      Sharpen the pencil until it has a point.")
+
     ("User ownership and freedom."
-     "Decentralized email, Nostr, end-to-end encryption, metadata privacy. No unnecessary intermediaries between people and what is theirs.")
+     "No unnecessary intermediaries between people
+      and what is theirs. Privacy is inherent,
+      not granted.")
+
     ("Technology fitness over popularity."
-     "I'd happily write everything in Rust. But when Elixir or OCaml suits the architecture better, my preference loses.")
+     "From each tool according to its ability,
+      for each problem according to its need.")
+
     ("Engineering and aesthetics are inseparable."
-     "A design bible, a consistent visual language, thoughtful keyboard shortcuts, state that persists, interfaces designed on purpose.")
+     "Every interaction, every interface, and every
+      architectural decision should be intentional.
+      Beauty is not an afterthought.")
+
     ("Empowerment over dependency."
-     "Local models, decentralized protocols, interchangeable components and OpenAI-compatible interfaces. Autonomy and interoperability first.")))
+     "Build tools that extend human capability
+      without diminishing human autonomy.
+      Independence and interoperability first.")))
 
 `(Base (@ (title "Leslie Russell")
           (description "Leslie Russell builds languages, toolchains and terminal machines: Chez Scheme from the browser to the static site, and Rust tools for the terminal."))

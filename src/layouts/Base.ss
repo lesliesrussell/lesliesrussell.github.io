@@ -31,5 +31,5 @@
            (div (@ (class "foot-row"))
              (p "Built with " (a (@ (href "https://github.com/lesliesrussell/chezstro")) "chezstro")
                 ", a static site generator written in Chez Scheme. "
-                "No JavaScript was shipped in the making of this page.")
+                "No JavaScript was harmed in the making of this page.")
              (p (@ (class "foot-tag")) "© Leslie Russell")))))))
