@@ -13,7 +13,7 @@
          (link (@ (rel "icon") (type "image/svg+xml") (href ,(href "/favicon.svg"))))
          (Font (@ (css-variable "--serif") (preload #t)))
          (Font (@ (css-variable "--stencil") (preload #t)))
-         (Font (@ (css-variable "--mono-block")))
+         (Font (@ (css-variable "--mono-block") (preload #t)))
          (Stylesheet (@ (src "site.css"))))
        (body
          (a (@ (class "skip") (href "#main")) "Skip to content")
