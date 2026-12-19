@@ -1,30 +1,32 @@
 ;; The front page: a poster, a manifesto, and the works in two movements.
 ;; To feature a different repo, edit the lists below:
-;; (number name language slogan github-description look columns)
+;; (number name language slogan github-description look columns [github-pages-url])
 ;; look is one of paper, ink, red, blue, yellow; columns is how many of
 ;; the grid's 6 columns the card spans (make each row add up to 6).
 
+;; Project sites share the Pages host but deploy separately. Network-path URLs
+;; keep Chezstro from treating them as routes in this build.
 (define chez-stack
   '(("01" "chez-wasm" "Rust" "Chez, in the browser."
      "Stock Chez Scheme 10.4.1 pb boot files, run by a Rust kernel natively and in WebAssembly."
-     "ink" 4)
+     "ink" 4 "//lesliesrussell.github.io/chez-wasm/")
     ("02" "chun" "Rust" "One binary. All of Scheme."
      "A single-binary toolchain for Chez Scheme: run, test, packages, and self-contained builds."
-     "yellow" 2)
+     "yellow" 2 "//lesliesrussell.github.io/chun/")
     ("03" "chez-formats" "Scheme" "Parsers for the boring files."
      "TOML, dotenv, CSV and YAML for Chez Scheme."
      "paper" 3)
     ("04" "eryx" "Scheme" "An IDE that lives in the terminal."
      "A live terminal IDE for Chez Scheme."
-     "blue" 3)
+     "blue" 3 "//lesliesrussell.github.io/eryx/")
     ("05" "chezstro" "Scheme" "You are standing inside it."
      "An Astro-style static site generator written in Chez Scheme. This page was built with it."
-     "red" 6)))
+     "red" 6 "//lesliesrussell.github.io/chezstro/")))
 
 (define machines
   '(("06" "dunk" "Rust" "Homebrew, with a face."
      "A Mason-inspired terminal UI for Homebrew, written in Rust."
-     "yellow" 2)
+     "yellow" 2 "//lesliesrussell.github.io/dunk/")
     ("07" "CRiMe" "Rust" "A CRM for people who hate CRMs."
      "A local-first terminal CRM with custom schemas, relationship workflows, CSV imports, and an MCP server."
      "paper" 2)
@@ -36,7 +38,9 @@
   (map (lambda (r)
          `(RepoCard (@ (n ,(list-ref r 0)) (name ,(list-ref r 1)) (lang ,(list-ref r 2))
                        (slogan ,(list-ref r 3)) (desc ,(list-ref r 4))
-                       (look ,(list-ref r 5)) (span ,(list-ref r 6)))))
+                       (look ,(list-ref r 5)) (span ,(list-ref r 6))
+                       ,@(if (null? (list-tail r 7)) '()
+                             `((page-url ,(list-ref r 7)))))))
        rows))
 
 ;; (headline explanation)

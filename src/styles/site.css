@@ -235,8 +235,8 @@ em { font-style: italic; font-weight: 400; }
 .card-name a:hover { text-decoration: underline; }
 .card-slogan { margin: 0.8rem 0 0.4rem; font-size: 1.35em; line-height: 1.1; font-weight: 900; font-style: italic; }
 .card-desc { margin: 0 0 1.4rem; max-width: 42ch; }
+.card-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
 .card-link {
-  margin-top: auto; align-self: flex-start;
   padding: 0.45rem 0.8rem; background: var(--ink); color: var(--paper);
   font-family: var(--mono-block); font-size: 0.75rem; text-transform: uppercase; text-decoration: none;
 }
