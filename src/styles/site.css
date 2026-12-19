@@ -165,27 +165,18 @@ em { font-style: italic; font-weight: 400; }
   border-left: 10px solid var(--blue); padding-left: 1rem;
 }
 
+.works-lede p { margin: 0 0 0.6rem; }
+
 .movement {
   padding: clamp(2.5rem, 6vw, 6rem) clamp(1rem, 5vw, 5rem) clamp(4rem, 8vw, 8rem);
   border-top: var(--rule);
 }
 .movement--red { background: var(--red); }
-.movement--blue { background: var(--blue); color: var(--paper); }
-.mv-head {
-  display: grid; grid-template-columns: auto 1fr; column-gap: clamp(1rem, 3vw, 3rem);
-  align-items: end; margin-bottom: clamp(2rem, 5vw, 4rem);
-}
-.mv-roman {
-  grid-row: span 2;
-  font-family: var(--stencil); font-weight: 900; line-height: 0.75;
-  font-size: clamp(7rem, 22vw, 20rem); color: var(--ink);
-}
-.movement--blue .mv-roman { color: var(--yellow); }
+.mv-head { margin-bottom: clamp(2rem, 5vw, 4rem); }
 .mv-title {
   margin: 0; font-family: var(--mono-block); font-weight: 400; text-transform: uppercase;
   font-size: clamp(1.5rem, 1rem + 3.2vw, 4.2rem); line-height: 0.95;
 }
-.mv-note { margin: 0.8rem 0 0; max-width: 34ch; font-style: italic; font-size: 1.15em; }
 
 .grid {
   display: grid; gap: clamp(1.5rem, 3vw, 2.6rem);
@@ -212,7 +203,6 @@ em { font-style: italic; font-weight: 400; }
 .card--red .card-n { color: var(--red); }
 .card--blue { background: var(--blue); color: var(--paper); }
 .card--yellow { background: var(--yellow); }
-.movement--blue .card { border-color: var(--ink); }
 
 .card-n {
   position: absolute; right: -0.05em; bottom: -0.22em; z-index: 0;
@@ -242,6 +232,24 @@ em { font-style: italic; font-weight: 400; }
 }
 .card-link:hover { background: var(--red); color: var(--paper); }
 .card--ink .card-link, .card--blue .card-link { background: var(--paper); color: var(--ink); }
+
+/* ---------- other work ---------- */
+.other-work {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 5vw, 3rem);
+}
+.other-work h1 {
+  margin: 0 0 1.5rem;
+  font-family: var(--stencil);
+  font-size: clamp(2.75rem, 9vw, 5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.other-work-list { margin: 0; padding: 0; list-style: none; }
+.other-work-list li { border-top: 1px solid currentColor; padding-block: 1.2rem; }
+.other-work-list h2 { margin: 0; font-size: 1.5rem; }
+.other-work-list p { margin: 0.3rem 0 0; }
 
 /* ---------- footer ---------- */
 .foot {

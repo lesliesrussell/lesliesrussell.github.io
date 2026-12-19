@@ -1,4 +1,4 @@
-;; The front page: a poster, a manifesto, and the works in two movements.
+;; The front page: a poster, a manifesto, and the Chez Scheme stack.
 ;; To feature a different repo, edit the lists below:
 ;; (number name language slogan github-description look columns [github-pages-url])
 ;; look is one of paper, ink, red, blue, yellow; columns is how many of
@@ -22,17 +22,6 @@
     ("05" "chezstro" "Scheme" "You are standing inside it."
      "An Astro-style static site generator written in Chez Scheme. This page was built with it."
      "red" 6 "//lesliesrussell.github.io/chezstro/")))
-
-(define machines
-  '(("06" "dunk" "Rust" "Homebrew, with a face."
-     "A Mason-inspired terminal UI for Homebrew, written in Rust."
-     "yellow" 2 "//lesliesrussell.github.io/dunk/")
-    ("07" "CRiMe" "Rust" "A CRM for people who hate CRMs."
-     "A local-first terminal CRM with custom schemas, relationship workflows, CSV imports, and an MCP server."
-     "paper" 2)
-    ("08" "gike" "TypeScript" "Pubky, from the prompt."
-     "A Pubky client with a native TUI, JSON CLI, MCP server, and guided setup."
-     "ink" 2)))
 
 (define (cards rows)
   (map (lambda (r)
@@ -103,20 +92,11 @@
    ;; III. The works
    (section (@ (id "works") (class "works") (aria-labelledby "w-h"))
      (h2 (@ (id "w-h") (class "works-h")) (span "The") (span "Works"))
-     (p (@ (class "works-lede"))
-        "Eight repositories in two movements. Read the first one in order: "
-        "each piece stands on the one before it, and the last one built this page."))
+     (div (@ (class "works-lede"))
+       (p "Five projects, from the WebAssembly kernel to the generator that built this page.")
+       (a (@ (href ,(href "/other-work/"))) "Other work →")))
 
-   (section (@ (class "movement movement--red") (aria-labelledby "mv1"))
+   (section (@ (class "movement movement--red") (aria-labelledby "stack-title"))
      (header (@ (class "mv-head"))
-       (span (@ (class "mv-roman") (aria-hidden "true")) "I")
-       (h2 (@ (id "mv1") (class "mv-title")) "The Chez Scheme stack")
-       (p (@ (class "mv-note")) "From the WebAssembly kernel up to the website, one language all the way."))
-     (div (@ (class "grid")) ,@(cards chez-stack)))
-
-   (section (@ (class "movement movement--blue") (aria-labelledby "mv2"))
-     (header (@ (class "mv-head"))
-       (span (@ (class "mv-roman") (aria-hidden "true")) "II")
-       (h2 (@ (id "mv2") (class "mv-title")) "Terminal machines")
-       (p (@ (class "mv-note")) "Full-screen tools for the black rectangle where real work happens."))
-     (div (@ (class "grid")) ,@(cards machines))))
+       (h2 (@ (id "stack-title") (class "mv-title")) "The Chez Scheme stack"))
+     (div (@ (class "grid")) ,@(cards chez-stack))))
